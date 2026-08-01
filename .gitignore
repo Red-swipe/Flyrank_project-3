@@ -1,0 +1,5 @@
+tasks.db
+*.bak
+__pycache__/
+*.pyc
+.env
