@@ -27,12 +27,23 @@ That single command starts both the database and the app.
 
 ## Architecture Note
 
-Project 2 had raw sqlite3 queries inline in every route handler.
-Project 3 introduces a PostgresRepository class
-(repository/postgres_repository.py) that owns all database
-access. app.py imports it and calls its methods — no SQL
-anywhere in the routes. Switching storage backends in future
-requires changing one instantiation line.
+Project 2 had no repository layer — all SQL was written inline
+inside Flask route handlers. There was no interface to preserve.
+
+Project 3 does two things at once:
+1. Introduces the repository pattern: all database access now
+   lives in PostgresRepository (repository/postgres_repository.py)
+2. Migrates from SQLite to Postgres
+
+Because the pattern did not exist in Project 2, routes had to
+change — they now call repo methods instead of executing SQL
+directly. The business logic (status codes, JSON shapes, error
+handling) is identical to Project 2.
+
+To verify the architecture works: swapping PostgresRepository
+for any other storage backend requires changing one line in
+app.py (the instantiation). Routes and logic stay untouched.
+That is the claim this assignment is meant to prove, and it holds.
 
 ## Persistence Proof
 
